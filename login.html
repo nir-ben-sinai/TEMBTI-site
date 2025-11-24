@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TEMBTI - הפקת לקחים, ניהול טעויות</title>
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        .login-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--surface-color);
+            padding: var(--spacing-md);
+        }
+
+        .login-card {
+            background: white;
+            padding: var(--spacing-xl);
+            border-radius: 1rem;
+            box-shadow: var(--shadow-lg);
+            width: 100%;
+            max-width: 450px;
+            text-align: center;
+        }
+
+        .login-logo {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: var(--primary-color);
+            margin-bottom: var(--spacing-lg);
+            display: block;
+            letter-spacing: -1px;
+        }
+
+        .form-group {
+            margin-bottom: var(--spacing-md);
+            text-align: right;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--text-main);
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid var(--border-color);
+            border-radius: 0.5rem;
+            font-family: var(--font-main);
+            font-size: 1rem;
+            transition: border-color 0.2s;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        .btn-full {
+            width: 100%;
+            margin-bottom: var(--spacing-md);
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            margin: var(--spacing-lg) 0;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: "";
+            flex: 1;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .divider::before {
+            margin-left: 1rem;
+        }
+
+        .divider::after {
+            margin-right: 1rem;
+        }
+
+        .social-login {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-sm);
+        }
+
+        .btn-social {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            background: white;
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            padding: 0.75rem;
+            border-radius: 0.5rem;
+            font-weight: 500;
+            transition: background 0.2s;
+        }
+
+        .btn-social:hover {
+            background-color: var(--surface-color);
+        }
+
+        .back-link {
+            display: block;
+            margin-top: var(--spacing-lg);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .back-link:hover {
+            color: var(--primary-color);
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="login-container">
+        <div class="login-card">
+            <a href="#" style="display: block; text-align: right; margin-bottom: 10px;">
+                <img src="https://www.svgrepo.com/show/500000/shopping-cart.svg" width="24" alt="Cart">
+            </a>
+            <a href="index.html" class="login-logo">
+                <img src="images/logo.png" alt="TEMBTI" style="height: 60px;">
+            </a>
+
+            <form onsubmit="event.preventDefault(); alert('זוהי הדגמה בלבד. אין חיבור לשרת כרגע.');">
+                <div class="form-group">
+                    <label for="email">אימייל</label>
+                    <input type="email" id="email" required placeholder="name@example.com">
+                </div>
+                <div class="form-group">
+                    <label for="password">סיסמה</label>
+                    <input type="password" id="password" required placeholder="••••••••">
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">כניסה</button>
+            </form>
+
+            <div class="divider">או התחבר באמצעות</div>
+
+            <div class="social-login">
+                <button class="btn btn-social">
+                    <img src="https://www.svgrepo.com/show/475656/google-color.svg" width="20" alt="Google">
+                    כניסה עם Google
+                </button>
+                <button class="btn btn-social">
+                    <img src="https://www.svgrepo.com/show/448234/apple.svg" width="20" alt="Apple">
+                    כניסה עם Apple
+                </button>
+            </div>
+
+            <a href="index.html" class="back-link">חזרה לדף הבית</a>
+        </div>
+    </div>
+
+</body>
+
+</html>

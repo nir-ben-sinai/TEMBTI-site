@@ -1,0 +1,37 @@
+[
+    {
+        "id": 1,
+        "name": "אישי (Personal)",
+        "price": 49,
+        "description": "דו\"ח אישי מקיף המנתח את דפוסי האישיות, קבלת ההחלטות והתמודדות עם טעויות.",
+        "image": "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?w=500&auto=format&fit=crop&q=60"
+    },
+    {
+        "id": 2,
+        "name": "זוגי (Couple)",
+        "price": 49,
+        "description": "ניתוח הדינמיקה הזוגית (בחיים או בעסקים), הבנת הפערים ויצירת שפה משותפת.",
+        "image": "https://images.unsplash.com/photo-1521791136064-7985c2718083?w=500&auto=format&fit=crop&q=60"
+    },
+    {
+        "id": 3,
+        "name": "צוותי (Team)",
+        "price": 99,
+        "description": "מיפוי החוזקות והחולשות של הצוות, שיפור התקשורת ומניעת כשלים קבוצתיים.",
+        "image": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=500&auto=format&fit=crop&q=60"
+    },
+    {
+        "id": 4,
+        "name": "ארגוני (Organizational)",
+        "price": 149,
+        "description": "ניתוח עומק ברמת הארגון, זיהוי מגמות רוחב וקבלת החלטות מבוססת נתונים.",
+        "image": "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=500&auto=format&fit=crop&q=60"
+    },
+    {
+        "id": 5,
+        "name": "תרגום (Translation)",
+        "price": 49,
+        "description": "תרגום מקצועי של דוחות MBTI ו-TEM לעברית, כולל התאמה למונחים המקצועיים.",
+        "image": "https://images.unsplash.com/photo-1455390582262-044cdead277a?w=500&auto=format&fit=crop&q=60"
+    }
+]

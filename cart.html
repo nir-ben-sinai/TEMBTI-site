@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TEMBTI - הפקת לקחים, ניהול טעויות</title>
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        .cart-container {
+            padding: var(--spacing-xl) 0;
+            min-height: 60vh;
+        }
+
+        .cart-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: var(--spacing-lg);
+            background: white;
+            border-radius: 0.5rem;
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .cart-table th,
+        .cart-table td {
+            padding: 1rem;
+            text-align: right;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .cart-table th {
+            background-color: var(--surface-color);
+            font-weight: 700;
+        }
+
+        .cart-summary {
+            background: white;
+            padding: var(--spacing-lg);
+            border-radius: 0.5rem;
+            box-shadow: var(--shadow-sm);
+            text-align: left;
+            max-width: 300px;
+            margin-right: auto;
+            /* Align to left in RTL */
+        }
+
+        .cart-total {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: var(--spacing-md);
+            color: var(--primary-color);
+        }
+
+        .empty-cart {
+            text-align: center;
+            padding: var(--spacing-xl);
+            font-size: 1.2rem;
+            color: var(--text-muted);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="site-header">
+        <div class="container">
+            <nav class="main-nav">
+                <a href="index.html" class="logo">
+                    <img src="images/logo.png" alt="TEMBTI" style="height: 40px;">
+                </a>
+                <div class="nav-links">
+                    <a href="index.html">בית</a>
+                    <a href="products.html">חנות</a>
+                    <a href="team.html">אודות</a>
+                    <a href="cart.html" class="nav-cart" aria-label="עגלת קניות">
+                        🛒 <span id="cart-count" class="cart-badge" style="display: none;">0</span>
+                    </a>
+                    <a href="login.html" class="btn btn-primary btn-sm">כניסה למערכת</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Cart Content -->
+    <section class="cart-container">
+        <div class="container">
+            <h1>עגלת קניות</h1>
+
+            <div id="cart-content">
+                <!-- Cart items will be injected here via JS -->
+                <table class="cart-table">
+                    <thead>
+                        <tr>
+                            <th>מוצר</th>
+                            <th>מחיר</th>
+                            <th>כמות</th>
+                            <th>סה"כ</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody id="cart-items">
+                        <!-- Items go here -->
+                    </tbody>
+                </table>
+
+                <div class="cart-summary">
+                    <div class="cart-total">סה"כ לתשלום: ₪<span id="cart-total-amount">0</span></div>
+                    <button onclick="checkout()" class="btn btn-primary btn-full">המשך לתשלום</button>
+                </div>
+            </div>
+
+            <div id="empty-cart-msg" class="empty-cart" style="display: none;">
+                <p>עגלת הקניות שלך ריקה.</p>
+                <a href="products.html" class="btn btn-outline">חזרה לחנות</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h3>TEMBTI</h3>
+                    <p>ניהול טעויות והפקת לקחים - המודל שמשלב תעופה וניהול.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>קישורים מהירים</h4>
+                    <ul>
+                        <li><a href="index.html">בית</a></li>
+                        <li><a href="products.html">חנות</a></li>
+                        <li><a href="team.html">אודות</a></li>
+                        <li><a href="login.html">כניסה למערכת</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h4>צור קשר</h4>
+                    <p>Email: info@tembti.com</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 TEMBTI. כל הזכויות שמורות.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script>
+        // Simple Cart Logic
+        function loadCart() {
+            const cart = JSON.parse(localStorage.getItem('tembti_cart') || '[]');
+            const tbody = document.getElementById('cart-items');
+            const totalEl = document.getElementById('cart-total-amount');
+            const contentDiv = document.getElementById('cart-content');
+            const emptyDiv = document.getElementById('empty-cart-msg');
+
+            if (cart.length === 0) {
+                contentDiv.style.display = 'none';
+                emptyDiv.style.display = 'block';
+                return;
+            }
+
+            contentDiv.style.display = 'block';
+            emptyDiv.style.display = 'none';
+            tbody.innerHTML = '';
+            let total = 0;
+
+            cart.forEach((item, index) => {
+                const itemTotal = item.price * item.quantity;
+                total += itemTotal;
+                tbody.innerHTML += `
+                    <tr>
+                        <td>${item.name}</td>
+                        <td>₪${item.price}</td>
+                        <td>${item.quantity}</td>
+                        <td>₪${itemTotal}</td>
+                        <td><button onclick="removeFromCart(${index})" style="color: red; background: none; border: none; cursor: pointer;">הסר</button></td>
+                    </tr>
+                `;
+            });
+
+            totalEl.textContent = total;
+        }
+
+        function removeFromCart(index) {
+            const cart = JSON.parse(localStorage.getItem('tembti_cart') || '[]');
+            cart.splice(index, 1);
+            localStorage.setItem('tembti_cart', JSON.stringify(cart));
+            loadCart();
+        }
+
+        function checkout() {
+            // Placeholder for Grow Payment Link
+            // חשוב: עליך להחליף את הכתובת הזו בקישור התשלום האמיתי שקיבלת מ-Grow
+            // IMPORTANT: Replace this URL with your actual Grow payment link
+            const growPaymentUrl = "https://grow.co.il/payment-page-placeholder";
+
+            const cart = JSON.parse(localStorage.getItem('tembti_cart') || '[]');
+            if (cart.length === 0) {
+                alert('העגלה ריקה');
+                return;
+            }
+
+            // In a real implementation, you might want to pass cart details to the payment page
+            // For now, we just redirect
+            if (confirm('האם לעבור לתשלום מאובטח ב-Grow?')) {
+                window.location.href = growPaymentUrl;
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', loadCart);
+    </script>
+</body>
+
+</html>
